@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="global.css" rel="stylesheet">
+    <script src="../character inputs/classData.js" defer></script>
+    <script src="../character inputs/Race.js" defer></script>
+    <title>Class & Race Select</title>
+</head>
+<body>
+    <div class="pageTitleBox">
+        <h2>Character Class & Race</h2>
+    </div>
+    <div class="MainContent">
+        <div id="nameBox">
+            <label for="Name">Name</label>
+            <input type="text" id="Name" style="margin: 0;">
+        </div>
+        <label for="AlignmentChart">Alignment
+            <select id="AlignmentChart" name="alignment">
+                <option value="">Choose an alignment</option>
+                <option>Lawful Good</option>
+                <option>Neutral Good</option>
+                <option>Chaotic Good</option>
+                <option>Lawful Neutral</option>
+                <option>True Neutral</option>
+                <option>Chaotic Neutral</option>
+                <option>Lawful Evil</option>
+                <option>Neutral Evil</option>
+                <option>Chaotic Evil</option>
+            </select>
+        </label>
+        <label for="backgroundinput">Background
+                <select id="backgroundinput" name="background">
+                    <option value="">Choose a background</option>
+                </select>
+            </label>    
+        <div id="character-sheet"></div>
+
+        <div id="LVLbox">
+            <label for="LVLSelect">Level</label>
+            <input type="number" name="LVL" id="LVLSelect" min="1" max="20">
+        </div>
+
+<div id="classSelectBox">
+        <div id="characterOptions">
+            <label for="classSelect">Class
+                <select id="classSelect" name="class">
+                    <option value="">Choose a class</option>
+                </select>
+            </label>
+              <label for="SubclassSelect">Subclass
+                <select id="SubclassSelect" name="subclass">
+                    <option value="">Choose a subclass</option>
+                </select>
+            </label>  
+            <p id="classFeatures"></p>
+            <p id="subclassFeatures"></p>
+            </div>
+</div>
+
+<div id="RaceBox">
+            <label for="RaceSelect">Race
+                <select id="RaceSelect" name="race">
+                    <option value="">Choose a race</option>
+                </select>
+            </label>
+
+            <label for="SubraceSelect">Subrace
+                <select id="SubraceSelect" name="subrace">
+                    <option value="">Choose a subrace</option>
+                </select>
+            </label>
+            <p id="raceFeatures"></p>
+</div>
+            
+    <a class="nextPage" href="page2.html">Next Page</a>
+
+    
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="global.css" rel="stylesheet">
+    <title>Ability Scores</title>
+</head>
+<body>
+    <div class="MainContent">
+        <button id="rollStats" type="button">Roll Stats</button>
+      <form id="abilityForm" style=" display: flex; flex-direction: column;">
+    <label for="strength">Strength</label>
+    <input type="number" id="strength" class="Stats" min="1" max="30" value="10">
+
+    <label for="dexterity">Dexterity</label>
+    <input type="number" id="dexterity" class="Stats" min="1" max="30" value="10">
+
+    <label for="constitution">Constitution</label>
+    <input type="number" id="constitution" class="Stats" min="1" max="30" value="10">
+
+    <label for="intelligence">Intelligence</label>
+    <input type="number" id="intelligence" class="Stats" min="1" max="30" value="10">
+
+    <label for="wisdom">Wisdom</label>
+    <input type="number" id="wisdom" class="Stats" min="1" max="30" value="10">
+
+    <label for="charisma">Charisma</label>
+    <input type="number" id="charisma" class="Stats" min="1" max="30" value="10">
+
+    <button type="submit">Save Ability Scores</button>
+</form>
+    </div>
+        <a class="nextPage" href="Page3.html"> Next Page </a>
+    <script src="character inputs\AbilityScore.js"></script>
+</body>
+</html>

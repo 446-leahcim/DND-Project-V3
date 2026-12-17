@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+#mainContent{
+    width:  1000px;
+    height: 900px;
+    border: 2px solid black;
+    margin: 5px;
+    padding: 5px;
+}
+/* #AlignmentChart{
+    width: 100px;
+    height: auto;
+} */
+
+#classSelectBox{
+    width: 279px;
+    height: 442px;
+    overflow: scroll;
+    margin: 0;
+    padding: 3px;
+    border: 2px solid black;
+}
+#classFeatures,
+#subclassFeatures{
+    width: 256px;
+    height: 372px;
+    border: 2px solid black;
+    overflow: scroll;
+    scroll-behavior: auto;
+}
+
+#RaceBox{
+    width: 186px;
+    height: 279px;
+    border: 2px solid black;
+    overflow: scroll;
+    scroll-behavior: auto;
+}
+.Stats{
+    width: 95px;
+    height: 95px;
+}
