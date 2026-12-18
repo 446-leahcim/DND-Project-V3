@@ -1,13 +1,17 @@
 *{
     margin: 0;
     padding: 0;
+   
 }
-#mainContent{
-    width:  1000px;
-    height: 900px;
+    .mainContent{
+    display: flex;
+    width:  80%;
+    height: max-content;
     border: 2px solid black;
     margin: 5px;
     padding: 5px;
+    justify-content: center;
+    justify-self: center;
 }
 /* #AlignmentChart{
     width: 100px;
@@ -15,8 +19,8 @@
 } */
 
 #classSelectBox{
-    width: 279px;
-    height: 442px;
+    width: 400px;
+    height: 600px;
     overflow: scroll;
     margin: 0;
     padding: 3px;

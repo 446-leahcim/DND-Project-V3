@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link href="global.css" rel="stylesheet">
+    <script src="../character inputs/CharacterSheet.js" defer></script>
     <title>Ability Scores</title>
 </head>
 <body>
@@ -31,7 +32,35 @@
     <button type="submit">Save Ability Scores</button>
 </form>
     </div>
-        <a class="nextPage" href="Page3.html"> Next Page </a>
-    <script src="character inputs\AbilityScore.js"></script>
+        <a class="nextPage" id="nextPage" href="page3.html"> Next Page </a>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const abilityForm = document.getElementById("abilityForm");
+            const scoreInputs = Array.from(abilityForm.querySelectorAll(".Stats"));
+            const savedCharacter = window.CharacterSheet.load();
+
+            scoreInputs.forEach((input) => {
+                if (savedCharacter.abilityScores?.[input.id] != null) {
+                    input.value = savedCharacter.abilityScores[input.id];
+                }
+            });
+
+            function saveAbilityScores() {
+                const abilityScores = Object.fromEntries(
+                    scoreInputs.map((input) => [input.id, input.value]),
+                );
+                window.CharacterSheet.save({ abilityScores });
+            }
+
+            scoreInputs.forEach((input) => {
+                input.addEventListener("input", saveAbilityScores);
+            });
+            abilityForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                saveAbilityScores();
+            });
+            document.getElementById("nextPage").addEventListener("click", saveAbilityScores);
+        });
+    </script>
 </body>
 </html>

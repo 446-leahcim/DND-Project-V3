@@ -17842,9 +17842,7 @@ function renderClassFeatures() {
   heading.textContent = `${selectedClass.className} Features (Level ${level})`;
   classFeaturesDisplay.appendChild(heading);
 
-  const features = (selectedClass.progression, selectedClass.features ?? [])
-    .filter((entry) => entry.level <= level)
-    .flatMap((entry) => entry.features ?? []);
+  const features = getFeaturesAtLevel(selectedClass.features, level);
   appendFeatureList(classFeaturesDisplay, features);
 }
 
@@ -17856,7 +17854,23 @@ function getSubclasses(characterClass) {
 
 function getSelectedLevel() {
   const level = Number(levelInput.value);
-  return Number.isInteger(level) && level >= 1 ? level : 1;
+  if (!Number.isInteger(level) || level < 1) return 1;
+  return Math.min(level, 20);
+}
+
+function getFeaturesAtLevel(featureEntries, level) {
+  if (!Array.isArray(featureEntries)) return [];
+
+  return featureEntries.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+
+    const entryLevel = entry.levelRequired ?? entry.level;
+    if (entryLevel != null && entryLevel > level) return [];
+
+    if (Array.isArray(entry.skills)) return entry.skills;
+    if (Array.isArray(entry.features)) return entry.features;
+    return [entry];
+  });
 }
 
 function appendFeatureList(container, features) {
@@ -17866,23 +17880,29 @@ function appendFeatureList(container, features) {
 
   features.forEach((feature) => {
     if (!feature || typeof feature !== "object") return;
-    if (!selectedClass.name && !selectedClass.skillName && !selectedClass.description && !Array.isArray(selectedClass.features) && !Array.isArray(selectedClass.skills)) return;
+    if (
+      !feature.name &&
+      !feature.skillName &&
+      !feature.description &&
+      !Array.isArray(feature.features) &&
+      !Array.isArray(feature.skills)
+    ) return;
 
     const item = document.createElement("li");
-    if (selectedClass.name || selectedClass.skillName) {
+    if (feature.name || feature.skillName) {
       const name = document.createElement("strong");
-      name.textContent = selectedClass.name ?? selectedClass.skillName;
+      name.textContent = feature.name ?? feature.skillName;
       item.appendChild(name);
     }
 
-    if (selectedClass.description) {
+    if (feature.description) {
       const description = document.createElement("p");
-      description.textContent = selectedClass.description;
+      description.textContent = feature.description;
       item.appendChild(description);
     }
 
-    appendFeatureList(item, selectedClass.features);
-    appendFeatureList(item, selectedClass.skills);
+    appendFeatureList(item, feature.features);
+    appendFeatureList(item, feature.skills);
     list.appendChild(item);
   });
 
@@ -17914,9 +17934,7 @@ function renderSubclassFeatures() {
   }
 
   const level = getSelectedLevel();
-  const features = (selectedSubclass.features ?? [])
-    .filter((entry) => (entry.levelRequired ?? 0) <= level)
-    .flatMap((entry) => entry.skills ?? []);
+  const features = getFeaturesAtLevel(selectedSubclass.features, level);
   appendFeatureList(subclassFeaturesDisplay, features);
 }
 
@@ -17963,6 +17981,32 @@ levelInput.addEventListener("input", () => {
   renderClassFeatures();
   renderSubclassFeatures();
 });
+
+function saveCharacterDetails() {
+  const selectedText = (select) =>
+    select.value ? select.selectedOptions[0]?.textContent.trim() ?? "" : "";
+
+  window.CharacterSheet.save({
+    characterName: document.getElementById("Name").value.trim(),
+    alignment: document.getElementById("AlignmentChart").value,
+    background: document.getElementById("backgroundinput").value,
+    level: levelInput.value,
+    className: classSelect.value,
+    subclass: selectedText(subclassSelect),
+    race: document.getElementById("RaceSelect").value,
+    subrace: selectedText(document.getElementById("SubraceSelect")),
+  });
+}
+
+document.getElementById("Name").addEventListener("input", saveCharacterDetails);
+document.getElementById("AlignmentChart").addEventListener("change", saveCharacterDetails);
+document.getElementById("backgroundinput").addEventListener("change", saveCharacterDetails);
+levelInput.addEventListener("change", saveCharacterDetails);
+classSelect.addEventListener("change", saveCharacterDetails);
+subclassSelect.addEventListener("change", saveCharacterDetails);
+document.getElementById("RaceSelect").addEventListener("change", saveCharacterDetails);
+document.getElementById("SubraceSelect").addEventListener("change", saveCharacterDetails);
+document.getElementById("nextPage").addEventListener("click", saveCharacterDetails);
 
 function createCharacterSheet() {
   const selectedClass = classDataSet.find(
@@ -18541,10 +18585,28 @@ const backGround = [
 ];
 const backgroundDisplay = document.getElementById("backgroundinput");
 
+backGround.forEach((background) => {
+  const option = document.createElement("option");
+  option.value = background.name;
+  option.textContent = background.name;
+  backgroundDisplay.appendChild(option);
+});
 
-const selectedBackground = backgroundDisplay?.value ?? "";
-const backgroundDisplayValue = backGround.find(
-  (background) =>
-    background.name.trim().toLowerCase() ===
-    selectedBackground.trim().toLowerCase(),
+const savedCharacter = window.CharacterSheet.load();
+document.getElementById("Name").value = savedCharacter.characterName ?? "";
+document.getElementById("AlignmentChart").value = savedCharacter.alignment ?? "";
+backgroundDisplay.value = savedCharacter.background ?? "";
+levelInput.value = savedCharacter.level ?? "";
+classSelect.value = savedCharacter.className ?? "";
+classSelect.dispatchEvent(new Event("change"));
+
+const savedSubclassOption = Array.from(subclassSelect.options).find(
+  (option) => option.textContent.trim() === savedCharacter.subclass,
 );
+if (savedSubclassOption) {
+  subclassSelect.value = savedSubclassOption.value;
+  subclassSelect.dispatchEvent(new Event("change"));
+}
+
+document.getElementById("RaceSelect").value = savedCharacter.race ?? "";
+document.getElementById("SubraceSelect").value = savedCharacter.subrace ?? "";
