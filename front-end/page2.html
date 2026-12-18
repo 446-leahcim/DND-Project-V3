@@ -10,6 +10,7 @@
 <body>
     <div class="MainContent">
         <button id="rollStats" type="button">Roll Stats (4d6 drop lowest)</button>
+        <button type="submit" id="statSave">Save Ability Scores</button>
         <p id="rollResults" aria-live="polite"></p>
       <form id="abilityForm" style=" display: flex; flex-direction: column;">
     <label for="strength">Strength</label>
@@ -30,11 +31,24 @@
     <label for="charisma">Charisma</label>
     <input type="number" id="charisma" class="Stats" min="1" max="30" value="10">
 
-    <button type="submit">Save Ability Scores</button>
+
 </form>
+    <div id="abilitySkills">
+        <div id="StrengthSkills">
+            
+        </div>
+        <div id="dexteritySkills">
+
+        </div>
+        <div id="constitutionSkills">
+
+        </div>
+        
     </div>
-        <a class="nextPage" id="nextPage" href="page3.html"> Next Page </a>
-        <a class="nextPage" id="nextPage" href="Index.html"> Back to Index </a>
+    </div>
+        <button><a class="nextPage" id="nextPage" href="Index.html"> Back to Index </a></button>
+        <button><a class="nextPage" id="nextPage" href="page3.html"> Next Page </a></button>
+       
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const abilityForm = document.getElementById("abilityForm");

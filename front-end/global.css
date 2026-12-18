@@ -3,7 +3,11 @@
     height: 95px;
 }
 
-
+#statSave{
+    width: 200px;
+    height: 42px;
+    margin: 5px;
+}
 /* =========================
    GENERAL STYLING
 ========================= */
