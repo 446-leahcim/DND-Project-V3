@@ -18596,7 +18596,7 @@ const savedCharacter = window.CharacterSheet.load();
 document.getElementById("Name").value = savedCharacter.characterName ?? "";
 document.getElementById("AlignmentChart").value = savedCharacter.alignment ?? "";
 backgroundDisplay.value = savedCharacter.background ?? "";
-levelInput.value = savedCharacter.level ?? "";
+levelInput.value = savedCharacter.level ?? "1";
 classSelect.value = savedCharacter.className ?? "";
 classSelect.dispatchEvent(new Event("change"));
 

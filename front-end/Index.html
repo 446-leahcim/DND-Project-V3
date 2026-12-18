@@ -10,74 +10,121 @@
     <title>Class & Race Select</title>
 </head>
 <body>
-    <div class="pageTitleBox">
-        <h2>Character Class & Race</h2>
-    </div>
-    <div class="mainContent">
-        <div id="nameBox">
-            <label for="Name">Name</label>
-            <input type="text" id="Name" style="margin: 0;">
-        </div>
-        <label for="AlignmentChart">Alignment
-            <select id="AlignmentChart" name="alignment">
-                <option value="">Choose an alignment</option>
-                <option>Lawful Good</option>
-                <option>Neutral Good</option>
-                <option>Chaotic Good</option>
-                <option>Lawful Neutral</option>
-                <option>True Neutral</option>
-                <option>Chaotic Neutral</option>
-                <option>Lawful Evil</option>
-                <option>Neutral Evil</option>
-                <option>Chaotic Evil</option>
-            </select>
-        </label>
-        <label for="backgroundinput">Background
-                <select id="backgroundinput" name="background">
-                    <option value="">Choose a background</option>
-                </select>
-            </label>    
-        <div id="character-sheet"></div>
+    <header class="page-header">
+        <div class="header-label">DUNGEONS &amp; DRAGONS</div>
+        <h1>Character Creation</h1>
+        <p>Page 1 — Character Identity &amp; Origins</p>
+    </header>
 
-        <div id="LVLbox">
-            <label for="LVLSelect">Level</label>
-            <input type="number" name="LVL" id="LVLSelect" min="1" max="20">
-        </div>
-
-<div id="classSelectBox">
-        <div id="characterOptions">
-            <label for="classSelect">Class
-                <select id="classSelect" name="class">
-                    <option value="">Choose a class</option>
-                </select>
-            </label>
-              <label for="SubclassSelect">Subclass
-                <select id="SubclassSelect" name="subclass">
-                    <option value="">Choose a subclass</option>
-                </select>
-            </label>  
-            <div id="classFeatures"></div>
-            <div id="subclassFeatures"></div>
+    <main class="character-creator">
+        <section class="basic-info">
+            <div class="form-group name-field">
+                <label for="Name">Character Name</label>
+                <input type="text" id="Name" placeholder="Enter character name">
             </div>
-</div>
 
-<div id="RaceBox">
-            <label for="RaceSelect">Race
-                <select id="RaceSelect" name="race">
-                    <option value="">Choose a race</option>
+            <div class="form-group alignment-field">
+                <label for="AlignmentChart">Alignment</label>
+                <select id="AlignmentChart" name="alignment">
+                    <option value="">Choose an alignment</option>
+                    <option>Lawful Good</option>
+                    <option>Neutral Good</option>
+                    <option>Chaotic Good</option>
+                    <option>Lawful Neutral</option>
+                    <option>True Neutral</option>
+                    <option>Chaotic Neutral</option>
+                    <option>Lawful Evil</option>
+                    <option>Neutral Evil</option>
+                    <option>Chaotic Evil</option>
                 </select>
-            </label>
+            </div>
 
-            <label for="SubraceSelect">Subrace
-                <select id="SubraceSelect" name="subrace">
-                    <option value="">Choose a subrace</option>
-                </select>
-            </label>
-            <p id="raceFeatures"></p>
-</div>
-            
-    <a class="nextPage" id="nextPage" href="page2.html">Next Page</a>
+            <div class="form-group level-field">
+                <label for="LVLSelect">Level</label>
+                <input type="number" id="LVLSelect" min="1" max="20" value="1">
+            </div>
+        </section>
 
-    
+        <div id="character-sheet" class="character-sheet-preview"></div>
+
+        <section class="creation-layout">
+            <section class="panel background-panel">
+                <div class="panel-header">
+                    <h2>Background</h2>
+                    <p>Choose your character's origin and proficiencies.</p>
+                </div>
+                <div class="form-group">
+                    <label for="backgroundinput">Background</label>
+                    <select id="backgroundinput" name="background">
+                        <option value="">Choose a background</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="panel class-panel">
+                <div class="panel-header">
+                    <h2>Class</h2>
+                    <p>Choose your character's abilities and training.</p>
+                </div>
+                <div class="selection-row">
+                    <div class="form-group">
+                        <label for="classSelect">Class</label>
+                        <select id="classSelect" name="class">
+                            <option value="">Choose a class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="SubclassSelect">Subclass</label>
+                        <select id="SubclassSelect" name="subclass">
+                            <option value="">Choose a subclass</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="features-container">
+                    <div class="features-header">
+                        <h3>Class Features</h3>
+                        <span>LEVEL 1–20</span>
+                    </div>
+                    <div id="classFeatures"></div>
+                </div>
+                <div class="features-container">
+                    <div class="features-header">
+                        <h3>Subclass Features</h3>
+                        <span>LEVEL 1–20</span>
+                    </div>
+                    <div id="subclassFeatures"></div>
+                </div>
+            </section>
+
+            <section class="panel race-panel">
+                <div class="panel-header">
+                    <h2>Species</h2>
+                    <p>Choose a species and its available lineage.</p>
+                </div>
+                <div class="form-group">
+                    <label for="RaceSelect">Species</label>
+                    <select id="RaceSelect" name="race">
+                        <option value="">Choose a species</option>
+                    </select>
+                </div>
+                <div class="form-group subrace-group">
+                    <label for="SubraceSelect">Lineage</label>
+                    <select id="SubraceSelect" name="subrace">
+                        <option value="">Choose a lineage</option>
+                    </select>
+                </div>
+                <div id="raceFeatures" class="race-details"></div>
+            </section>
+        </section>
+
+        <footer class="page-footer">
+            <div class="page-indicator">
+                <span class="current-page">01</span>
+                <span class="page-divider">/</span>
+                <span>06</span>
+            </div>
+            <a class="button-link" id="nextPage" href="page2.html">Next Page</a>
+        </footer>
+    </main>
 </body>
 </html>

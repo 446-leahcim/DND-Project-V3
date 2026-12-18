@@ -9,7 +9,8 @@
 </head>
 <body>
     <div class="MainContent">
-        <button id="rollStats" type="button">Roll Stats</button>
+        <button id="rollStats" type="button">Roll Stats (4d6 drop lowest)</button>
+        <p id="rollResults" aria-live="polite"></p>
       <form id="abilityForm" style=" display: flex; flex-direction: column;">
     <label for="strength">Strength</label>
     <input type="number" id="strength" class="Stats" min="1" max="30" value="10">
@@ -33,6 +34,7 @@
 </form>
     </div>
         <a class="nextPage" id="nextPage" href="page3.html"> Next Page </a>
+        <a class="nextPage" id="nextPage" href="Index.html"> Back to Index </a>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const abilityForm = document.getElementById("abilityForm");
@@ -51,6 +53,26 @@
                 );
                 window.CharacterSheet.save({ abilityScores });
             }
+
+            document.getElementById("rollStats").addEventListener("click", () => {
+                const rollDetails = [];
+
+                scoreInputs.forEach((input) => {
+                    const rolls = Array.from(
+                        { length: 4 },
+                        () => Math.floor(Math.random() * 6) + 1,
+                    );
+                    const droppedRoll = Math.min(...rolls);
+                    const score = rolls.reduce((total, roll) => total + roll, 0) - droppedRoll;
+                    input.value = score;
+                    rollDetails.push(
+                        `${input.labels[0].textContent}: [${rolls.join(", ")}], dropped ${droppedRoll} = ${score}`,
+                    );
+                });
+
+                document.getElementById("rollResults").textContent = rollDetails.join(" | ");
+                saveAbilityScores();
+            });
 
             scoreInputs.forEach((input) => {
                 input.addEventListener("input", saveAbilityScores);

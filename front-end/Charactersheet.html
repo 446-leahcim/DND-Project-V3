@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D&D 2024 Character Sheet</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #dedede;
+    font-family: Georgia, serif;
+    color: #222;
+}
+
+.sheet {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    padding: 18px;
+    background: #fff;
+    border: 2px solid #999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 2fr 75px 90px 2fr;
+    gap: 8px;
+}
+
+.header-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.field {
+    border: 1px solid #888;
+    padding: 5px;
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+input, textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: transparent;
+    resize: none;
+    color: #222;
+}
+
+input {
+    min-height: 20px;
+}
+
+textarea {
+    min-height: 60px;
+}
+
+.box-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 5px;
+    border-bottom: 1px solid #777;
+    text-transform: uppercase;
+}
+
+.center {
+    text-align: center;
+}
+
+.small {
+    font-size: 10px;
+}
+
+.big-input {
+    font-size: 23px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.character-stats {
+    display: grid;
+    grid-template-columns: 110px 110px 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.stat {
+    border: 1px solid #888;
+    min-height: 100px;
+    padding: 5px;
+    text-align: center;
+}
+
+.stat input {
+    text-align: center;
+}
+
+.stat .modifier {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.panel {
+    border: 1px solid #888;
+    padding: 5px;
+    min-width: 0;
+}
+
+.ability {
+    border: 1px solid #888;
+    padding: 5px;
+}
+
+.ability-score {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    gap: 5px;
+    margin: 5px 0;
+}
+
+.ability-score input {
+    border: 1px solid #aaa;
+    height: 35px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 0;
+}
+
+.skill input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+}
+
+.skill input[type="text"] {
+    width: 30px;
+    border-bottom: 1px solid #aaa;
+    text-align: center;
+}
+
+.inspiration {
+    text-align: center;
+    border: 1px solid #888;
+    padding: 15px 5px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.weapons {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.weapons th {
+    border-bottom: 1px solid #777;
+    padding: 5px;
+}
+
+.weapons td {
+    border-bottom: 1px solid #bbb;
+    padding: 3px;
+}
+
+.weapons input {
+    min-height: 28px;
+}
+
+.large-writing {
+    min-height: 260px;
+}
+
+.medium-writing {
+    min-height: 140px;
+}
+
+.small-writing {
+    min-height: 85px;
+}
+
+.page-title {
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 17px;
+    padding: 3px;
+}
+
+.training {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    padding: 5px;
+}
+
+.training label {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.training input {
+    width: 13px;
+}
+
+.spell-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+}
+
+.spell-stats .panel {
+    text-align: center;
+}
+
+.spell-stats input {
+    text-align: center;
+    font-size: 20px;
+}
+
+.spell-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.slot {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.slot input {
+    text-align: center;
+    border-bottom: 1px solid #aaa;
+    width: 35px;
+}
+
+.spell-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.spell-table th {
+    border-bottom: 1px solid #888;
+    padding: 5px 2px;
+}
+
+.spell-table td {
+    border-bottom: 1px solid #aaa;
+    padding: 2px;
+}
+
+.spell-table input {
+    height: 27px;
+    font-size: 11px;
+}
+
+.spell-table .check {
+    text-align: center;
+}
+
+.spell-table input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+}
+
+.coin-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.coin {
+    text-align: center;
+    border: 1px solid #aaa;
+    padding: 5px;
+}
+
+.coin input {
+    text-align: center;
+}
+
+.footer {
+    font-size: 9px;
+    color: #777;
+    text-align: right;
+}
+
+@media (max-width: 750px) {
+    body {
+        padding: 5px;
+    }
+
+    .sheet {
+        padding: 8px;
+    }
+
+    .header {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .character-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .sheet {
+        box-shadow: none;
+        border: 1px solid #999;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        min-height: 10.5in;
+        page-break-after: always;
+    }
+
+    input, textarea {
+        color: black;
+    }
+
+    @page {
+        size: landscape;
+        margin: 0.25in;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+
+<div class="sheet">
+
+    <div class="header">
+
+        <div class="header-info">
+            <div class="field">
+                <label>Character Name</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Background</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Species</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Class / Subclass</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="field center">
+            <label>Level</label>
+            <input class="big-input" type="number">
+            <label>XP</label>
+            <input type="number">
+        </div>
+
+        <div class="field center">
+            <label>Armor Class</label>
+            <input class="big-input" type="number">
+            <label>Shield</label>
+            <input type="checkbox">
+        </div>
+
+        <div class="two-col">
+            <div class="field">
+                <label>Hit Points - Current</label>
+                <input class="big-input" type="number">
+            </div>
+            <div class="field">
+                <label>Hit Points - Max</label>
+                <input class="big-input" type="number">
+            </div>
+            <div class="field">
+                <label>Temp HP</label>
+                <input type="number">
+            </div>
+            <div class="field">
+                <label>Hit Dice</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Death Saves - Successes</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Death Saves - Failures</label>
+                <input type="text">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="page-title">DUNGEONS & DRAGONS</div>
+
+    <div class="character-stats">
+
+        <div class="stat">
+            <label>Proficiency Bonus</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Heroic Inspiration</label>
+            <input type="checkbox">
+        </div>
+
+        <div class="stat">
+            <label>Initiative</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Speed</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Size</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Passive Perception</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Hit Dice</label>
+            <input class="modifier" type="text">
+        </div>
+
+        <div class="stat">
+            <label>Current XP</label>
+            <input class="modifier" type="text">
+        </div>
+
+    </div>
+
+    <div class="main-grid">
+
+        <!-- LEFT COLUMN: ABILITIES -->
+
+        <div class="column">
+
+            <div class="ability">
+                <div class="box-title">Strength</div>
+                <div class="ability-score">
+                    <div>
+                        <input type="text" placeholder="+0">
+                        <div class="small">Modifier</div>
+                    </div>
+                    <div>
+                        <input type="number" placeholder="10">
+                        <div class="small">Score</div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <input type="checkbox"> Saving Throw
+                </div>
+                <div class="skill">
+                    <input type="checkbox"> Athletics
+                </div>
+            </div>
+
+            <div class="ability">
+                <div class="box-title">Dexterity</div>
+                <div class="ability-score">
+                    <div>
+                        <input type="text" placeholder="+0">
+                        <div class="small">Modifier</div>
+                    </div>
+                    <div>
+                        <input type="number" placeholder="10">
+                        <div class="small">Score</div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <input type="checkbox"> Saving Throw
+                </div>
+                <div class="skill"><input type="checkbox"> Acrobatics</div>
+                <div class="skill"><input type="checkbox"> Sleight of Hand</div>
+                <div class="skill"><input type="checkbox"> Stealth</div>
+            </div>
+
+            <div class="ability">
+                <div class="box-title">Constitution</div>
+                <div class="ability-score">
+                    <div>
+                        <input type="text" placeholder="+0">
+                        <div class="small">Modifier</div>
+                    </div>
+                    <div>
+                        <input type="number" placeholder="10">
+                        <div class="small">Score</div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <input type="checkbox"> Saving Throw
+                </div>
+            </div>
+
+            <div class="inspiration">
+                HEROIC INSPIRATION
+                <div style="font-size:30px;">✧</div>
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Equipment Training & Proficiencies</div>
+                <div class="small">ARMOR TRAINING</div>
+                <div class="training">
+                    <label><input type="checkbox"> Light</label>
+                    <label><input type="checkbox"> Medium</label>
+                    <label><input type="checkbox"> Heavy</label>
+                    <label><input type="checkbox"> Shields</label>
+                </div>
+                <div class="small">WEAPONS</div>
+                <textarea class="small-writing"></textarea>
+                <div class="small">TOOLS</div>
+                <textarea class="small-writing"></textarea>
+            </div>
+
+        </div>
+
+        <!-- SECOND COLUMN: INTELLIGENCE AND WISDOM -->
+
+        <div class="column">
+
+            <div class="ability">
+                <div class="box-title">Intelligence</div>
+                <div class="ability-score">
+                    <div>
+                        <input type="text" placeholder="+0">
+                        <div class="small">Modifier</div>
+                    </div>
+                    <div>
+                        <input type="number" placeholder="10">
+                        <div class="small">Score</div>
+                    </div>
+                </div>
+                <div class="skill"><input type="checkbox"> Saving Throw</div>
+                <div class="skill"><input type="checkbox"> Arcana</div>
+                <div class="skill"><input type="checkbox"> History</div>
+                <div class="skill"><input type="checkbox"> Investigation</div>
+                <div class="skill"><input type="checkbox"> Nature</div>
+                <div class="skill"><input type="checkbox"> Religion</div>
+            </div>
+
+            <div class="ability">
+                <div class="box-title">Wisdom</div>
+                <div class="ability-score">
+                    <div>
+                        <input type="text" placeholder="+0">
+                        <div class="small">Modifier</div>
+                    </div>
+                    <div>
+                        <input type="number" placeholder="10">
+                        <div class="small">Score</div>
+                    </div>
+                </div>
+                <div class="skill"><input type="checkbox"> Saving Throw</div>
+                <div class="skill"><input type="checkbox"> Animal Handling</div>
+                <div class="skill"><input type="checkbox"> Insight</div>
+                <div class="skill"><input type="checkbox"> Medicine</div>
+                <div class="skill"><input type="checkbox"> Perception</div>
+                <div class="skill"><input type="checkbox"> Survival</div>
+            </div>
+
+        </div>
+
+        <!-- THIRD COLUMN: WEAPONS AND FEATURES -->
+
+        <div class="column" style="grid-column: span 2;">
+
+            <div class="panel">
+                <div class="box-title">Weapons & Damage Cantrips</div>
+                <table class="weapons">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Atk Bonus / DC</th>
+                            <th>Damage & Type</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                        <tr><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Class Features</div>
+                <textarea class="large-writing"></textarea>
+            </div>
+
+            <div class="two-col">
+
+                <div class="panel">
+                    <div class="box-title">Species Traits</div>
+                    <textarea class="large-writing"></textarea>
+                </div>
+
+                <div class="panel">
+                    <div class="box-title">Feats</div>
+                    <textarea class="large-writing"></textarea>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="sheet">
+
+    <div class="page-title">DUNGEONS & DRAGONS</div>
+
+    <div class="main-grid" style="grid-template-columns: 1fr 1.5fr 1fr;">
+
+        <!-- SPELLCASTING STATS -->
+
+        <div class="column">
+
+            <div class="panel">
+                <div class="box-title">Spellcasting</div>
+
+                <label class="small">Spellcasting Ability</label>
+                <input type="text" style="border-bottom:1px solid #aaa;">
+
+                <label class="small">Spellcasting Modifier</label>
+                <input class="big-input" type="text">
+
+                <label class="small">Spell Save DC</label>
+                <input class="big-input" type="text">
+
+                <label class="small">Spell Attack Bonus</label>
+                <input class="big-input" type="text">
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Spell Slots</div>
+
+                <div class="spell-slots">
+
+                    <div class="slot">LEVEL 1<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 2<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 3<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 4<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 5<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 6<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 7<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 8<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                    <div class="slot">LEVEL 9<br>
+                        Total <input type="number">
+                        Expended <input type="number">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- SPELL LIST -->
+
+        <div class="column">
+
+            <div class="panel">
+                <div class="box-title">Cantrips & Prepared Spells</div>
+
+                <table class="spell-table">
+
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Name</th>
+                            <th>Casting Time</th>
+                            <th>Range</th>
+                            <th>Concentration, Ritual & Required Material</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- 20 spell rows -->
+                        <tr>
+                            <td><input></td>
+                            <td><input></td>
+                            <td><input></td>
+                            <td><input></td>
+                            <td class="check">
+                                C <input type="checkbox">
+                                R <input type="checkbox">
+                                M <input type="checkbox">
+                            </td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+                        <tr>
+                            <td><input></td><td><input></td><td><input></td><td><input></td>
+                            <td class="check">C <input type="checkbox"> R <input type="checkbox"> M <input type="checkbox"></td><td><input></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="column">
+
+            <div class="panel">
+                <div class="box-title">Appearance</div>
+                <textarea class="medium-writing"></textarea>
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Backstory & Personality</div>
+                <textarea class="large-writing"></textarea>
+                <label class="small">Alignment</label>
+                <input type="text">
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Languages</div>
+                <textarea class="medium-writing"></textarea>
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Equipment</div>
+                <textarea class="large-writing"></textarea>
+
+                <div class="box-title">Magic Item Attunement</div>
+                <input type="text" placeholder="1">
+                <input type="text" placeholder="2">
+                <input type="text" placeholder="3">
+            </div>
+
+            <div class="panel">
+                <div class="box-title">Coins</div>
+                <div class="coin-grid">
+
+                    <div class="coin">
+                        <label class="small">CP</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="coin">
+                        <label class="small">SP</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="coin">
+                        <label class="small">EP</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="coin">
+                        <label class="small">GP</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="coin">
+                        <label class="small">PP</label>
+                        <input type="number">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        D&D 2024 CHARACTER SHEET
+    </div>
+
+</div>
+
+</body>
+</html>
